@@ -5,7 +5,7 @@ final class DimmerAppDelegate: NSObject, NSApplicationDelegate {
   let controller = DimmingController()
 
   func applicationDidFinishLaunching(_ notification: Notification) {
-    NSApp.setActivationPolicy(.accessory)
+    controller.applyDockVisibility()
     if controller.isEnabled {
       controller.start()
     }

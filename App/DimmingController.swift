@@ -5,6 +5,11 @@ import Observation
 @MainActor
 @Observable
 final class DimmingController {
+  enum ShadeStyle: String, Equatable {
+    case dim
+    case liquidGlass
+  }
+
   var isEnabled: Bool {
     didSet {
       UserDefaults.standard.set(isEnabled, forKey: Self.enabledKey)
@@ -26,8 +31,24 @@ final class DimmingController {
 
   var needsAccessibilityPermission = false
 
+  var shadeStyle: ShadeStyle {
+    didSet {
+      UserDefaults.standard.set(shadeStyle.rawValue, forKey: Self.shadeStyleKey)
+      overlayCoordinator.shadeStyle = shadeStyle
+    }
+  }
+
+  var showsInDock: Bool {
+    didSet {
+      UserDefaults.standard.set(showsInDock, forKey: Self.showsInDockKey)
+      applyDockVisibility()
+    }
+  }
+
   private static let enabledKey = "dimmingEnabled"
   private static let opacityKey = "dimmingOpacity"
+  private static let shadeStyleKey = "shadeStyle"
+  private static let showsInDockKey = "showsInDock"
   private let overlayCoordinator = OverlayCoordinator()
   private var activeApplicationObserver: NSObjectProtocol?
   private var trackingTimer: Timer?
@@ -37,6 +58,8 @@ final class DimmingController {
     isEnabled = UserDefaults.standard.bool(forKey: Self.enabledKey)
     let savedOpacity = UserDefaults.standard.object(forKey: Self.opacityKey) as? Double
     opacity = min(max(savedOpacity ?? 0.55, 0), 0.8)
+    shadeStyle = ShadeStyle(rawValue: UserDefaults.standard.string(forKey: Self.shadeStyleKey) ?? "") ?? .dim
+    showsInDock = UserDefaults.standard.bool(forKey: Self.showsInDockKey)
   }
 
   func toggle() {
@@ -48,6 +71,10 @@ final class DimmingController {
     isEnabled.toggle()
   }
 
+  func applyDockVisibility() {
+    NSApp.setActivationPolicy(showsInDock ? .regular : .accessory)
+  }
+
   func start() {
     guard isAccessibilityTrusted(prompt: true) else {
       needsAccessibilityPermission = true
@@ -57,6 +84,7 @@ final class DimmingController {
 
     needsAccessibilityPermission = false
     overlayCoordinator.opacity = opacity
+    overlayCoordinator.shadeStyle = shadeStyle
     installActiveApplicationObserver()
     updateFocusedWindow()
 
