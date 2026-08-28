@@ -1,10 +1,13 @@
 import SwiftUI
 
 @main
-struct AppDefinition: App {
+struct FocusShadeApp: App {
+  @NSApplicationDelegateAdaptor(DimmerAppDelegate.self) private var appDelegate
+
   var body: some Scene {
-    WindowGroup {
-      ContentView()
+    MenuBarExtra("Focus Shade", systemImage: "rectangle.inset.filled") {
+      MenuBarContent(controller: appDelegate.controller)
     }
+    .menuBarExtraStyle(.window)
   }
 }
