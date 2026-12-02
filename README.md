@@ -6,18 +6,44 @@
 [![Stars](https://img.shields.io/github/stars/TheShadowNinjaGMD/Focus-Shade?style=flat)](https://github.com/TheShadowNinjaGMD/Focus-Shade/stargazers)
 <!-- badges:end -->
 
-> A basic siwft-native macOS opens ource distraction dimmer.
-
+> A free menu bar macOS app that dims everything on screen except the window you are focused on.
 ## Overview
 
 A basic siwft-native macOS opens ource distraction dimmer. 
 It is a completely free app. Unlike hazeover.
+
+<!-- features:begin -->
+## Key Features
+
+- **Dims everything but your window**: Covers the screen with a shade and cuts a rounded hole over the window you are working in.
+- **Follows your focus**: Moves the hole when you switch apps or move and resize the window.
+- **Adjustable shade**: Slider from 0% to 80% opacity (default 55%), remembered between launches.
+- **Solid or glass look**: Switch between a solid dark shade and a blurred, translucent one.
+- **Multiple displays**: Shades every connected screen and adapts when you plug in or remove one.
+- **Stays out of the way**: The shade ignores clicks, shows on every Space and over full-screen apps.
+- **Menu bar control**: Toggle "Dim distractions", adjust settings and quit from the menu bar.
+- **Optional Dock icon**: Off by default; turn it on if you want a regular app.
+- **Remembers your setup**: Enabled state, opacity and style persist, and dimming resumes on launch if it was on.
+
+### Requirements
+
+Needs the **Accessibility** permission (System Settings → Privacy & Security → Accessibility) so it can see which window has focus. The app asks the first time you turn dimming on.
+<!-- features:end -->
 
 ## Tech Stack
 
 - Swift (Xcode)
 
 ## Installation
+
+<!-- brew:begin -->
+### Homebrew
+
+```bash
+brew tap theshadowninjagmd/tap
+brew install --cask focus-shade
+```
+<!-- brew:end -->
 
 ### Build from source
 
