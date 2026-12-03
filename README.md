@@ -9,8 +9,8 @@
 > A free menu bar macOS app that dims everything on screen except the window you are focused on.
 ## Overview
 
-A basic siwft-native macOS opens ource distraction dimmer. 
-It is a completely free app. Unlike hazeover.
+A basic Swift-native macOS open-source distraction dimmer. 
+It is a completely free app. Unlike HazeOver.
 
 <!-- features:begin -->
 ## Key Features
